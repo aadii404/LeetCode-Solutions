@@ -1,14 +1,15 @@
-public class Solution {
+class Solution {
+
     public int[] getNSL(int[] arr, int n) {
         int[] result = new int[n];
         Stack<Integer> st = new Stack<>();
 
         for (int i = 0; i < n; i++) {
-            while (!st.isEmpty() && arr[st.peek()] > arr[i]) {
+            while (!st.empty() && arr[st.peek()] > arr[i]) {
                 st.pop();
             }
 
-            result[i] = st.isEmpty() ? -1 : st.peek();
+            result[i] = st.empty() ? -1 : st.peek();
             st.push(i);
         }
 
@@ -20,11 +21,11 @@ public class Solution {
         Stack<Integer> st = new Stack<>();
 
         for (int i = n - 1; i >= 0; i--) {
-            while (!st.isEmpty() && arr[st.peek()] >= arr[i]) { 
+            while (!st.empty() && arr[st.peek()] >= arr[i]) {
                 st.pop();
             }
 
-            result[i] = st.isEmpty() ? n : st.peek();
+            result[i] = st.empty() ? n : st.peek();
             st.push(i);
         }
 
@@ -38,16 +39,17 @@ public class Solution {
         int[] NSR = getNSR(arr, n);
 
         long sum = 0;
-        int M = 1000000007;
+        int MOD = 1_000_000_007;
 
         for (int i = 0; i < n; i++) {
-            long d1 = i - NSL[i];
-            long d2 = NSR[i] - i;
-            
-            long totalWaysForIMin = d1 * d2;
-            long sumIInTotalWays = arr[i] * totalWaysForIMin;
+            long ls = i - NSL[i];
+            long rs = NSR[i] - i;
 
-            sum = (sum + sumIInTotalWays) % M;
+            long totalWays = ls * rs;
+
+            long totalSum = arr[i] * totalWays;
+
+            sum = (sum + totalSum) % MOD;
         }
 
         return (int) sum;
