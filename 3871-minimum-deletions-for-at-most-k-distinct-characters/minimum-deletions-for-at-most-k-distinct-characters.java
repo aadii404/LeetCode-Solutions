@@ -10,14 +10,8 @@ class Solution {
         Arrays.sort(freq);
         int ans = 0;
 
-        for (int i = 25; i >= 0; i--) {
-
-            if(k != 0){
-                k--;
-                continue;
-            }else{
-                ans += freq[i];
-            }
+        for (int i = 0; i < 26 - k; i++) {
+            ans += freq[i];
         }
 
         return ans;
